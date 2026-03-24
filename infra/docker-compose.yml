@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: studyfoundry-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: study_tool
+      POSTGRES_USER: study_tool
+      POSTGRES_PASSWORD: study_tool
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+
